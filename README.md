@@ -4,6 +4,8 @@
   <img src="assets/evaluation-paths.svg" alt="WinCLIP reference and diagnostic evaluation paths" width="100%">
 </p>
 
+[![Verify public archive](https://github.com/hammadhaideer/winclip-reproduced/actions/workflows/archive-check.yml/badge.svg)](https://github.com/hammadhaideer/winclip-reproduced/actions/workflows/archive-check.yml)
+
 Independent reproduction workspace for **WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation** (CVPR 2023).
 
 This repository is part of a focused visual anomaly-detection reproduction series around CLIP-based industrial anomaly detection. The goal is to reproduce major comparison methods, document what matches, and keep transparent debugging records when a metric does not match the original paper exactly.
@@ -51,6 +53,16 @@ Reference note:
 The Anomalib diagnostic note is retained at:
 
 [`docs/WINCLIP_PIXEL_DIAGNOSTIC.md`](docs/WINCLIP_PIXEL_DIAGNOSTIC.md)
+
+## Verify archived results
+
+Run the lightweight archive-consistency check:
+
+```bash
+python scripts/verify_public_archive.py
+```
+
+It checks that the two archived Accurate-WinCLIP logs, category counts, and `results/summary.csv` agree. It does not execute WinCLIP or rerun inference. GitHub Actions runs this check on pushes and pull requests.
 
 ## Setup
 
