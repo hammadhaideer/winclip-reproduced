@@ -1,12 +1,16 @@
 # WinCLIP Reproduced
 
+<p align="center">
+  <img src="assets/evaluation-paths.svg" alt="WinCLIP reference and diagnostic evaluation paths" width="100%">
+</p>
+
 Independent reproduction workspace for **WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation** (CVPR 2023).
 
 This repository is part of a focused visual anomaly-detection reproduction series around CLIP-based industrial anomaly detection. The goal is to reproduce major comparison methods, document what matches, and keep transparent debugging records when a metric does not match the original paper exactly.
 
 ## Current status
 
-The committed summary reports Accurate-WinCLIP reference values using ViT-B-16-plus-240 and the LAION-400M checkpoint. The public checkout contains the aggregate CSV and Anomalib diagnostic category outputs, but the two Accurate-WinCLIP raw log files named below are absent. Consequently, the reference-result claim cannot be independently checked from this checkout alone.
+The committed summary reports Accurate-WinCLIP reference values using ViT-B-16-plus-240 and the LAION-400M checkpoint. The public checkout includes the two corresponding Accurate-WinCLIP raw result logs, the aggregate CSV, and separate Anomalib diagnostic category outputs. The raw logs make the archived per-category values inspectable; they do not provide a portable rerun of the Accurate-WinCLIP reference implementation.
 
 | Dataset | Shot | Pixel AUROC | Pixel AUPRO | Image AUROC | Image AP | Status |
 |---|---:|---:|---:|---:|---:|---|
@@ -20,7 +24,8 @@ All values are percentages and macro-averaged across categories.
 - Dataset loaders for MVTec-AD and VisA.
 - A local prototype WinCLIP implementation.
 - An Anomalib-backed diagnostic runner.
-- An aggregate table of reported Accurate-WinCLIP reference zero-shot values.
+- Archived Accurate-WinCLIP zero-shot reference logs for MVTec-AD and VisA.
+- An aggregate table of reported Accurate-WinCLIP reference values.
 - Aggregation script for paper/reference comparison.
 - Documentation of the Anomalib pixel-localization diagnostic.
 
@@ -32,7 +37,7 @@ Aggregate table:
 results/summary.csv
 ```
 
-Raw reference log paths named by the existing record (not present in the public Git tree):
+Archived Accurate-WinCLIP reference logs:
 
 ```text
 results/raw/mvtec_accurate_winclip_zs.log
@@ -41,15 +46,11 @@ results/raw/visa_accurate_winclip_zs.log
 
 Reference note:
 
-```text
-docs/REFERENCE_REPRODUCTION.md
-```
+[`docs/REFERENCE_REPRODUCTION.md`](docs/REFERENCE_REPRODUCTION.md)
 
 The Anomalib diagnostic note is retained at:
 
-```text
-docs/WINCLIP_PIXEL_DIAGNOSTIC.md
-```
+[`docs/WINCLIP_PIXEL_DIAGNOSTIC.md`](docs/WINCLIP_PIXEL_DIAGNOSTIC.md)
 
 ## Setup
 
@@ -124,7 +125,7 @@ The earlier Anomalib 2.6.0 path produced near image-level reproduction but unsta
 
 ## Evidence and limitations
 
-The local prototype, Anomalib diagnostic runner, and Accurate-WinCLIP reference record are distinct implementation paths. The commands above run the Anomalib diagnostic and aggregate its outputs; they do not recreate the Accurate-WinCLIP table. No portable Accurate-WinCLIP runner or pinned source revision is included. Consult [the reference note](docs/REFERENCE_REPRODUCTION.md) and [the pixel diagnostic](docs/WINCLIP_PIXEL_DIAGNOSTIC.md) before comparing results.
+The local prototype, Anomalib diagnostic runner, and Accurate-WinCLIP reference record are distinct implementation paths. The commands above run the Anomalib diagnostic and aggregate its outputs; they do not recreate the Accurate-WinCLIP table. No portable Accurate-WinCLIP runner or pinned source revision is included. Consult the [reference note](docs/REFERENCE_REPRODUCTION.md) and [pixel diagnostic](docs/WINCLIP_PIXEL_DIAGNOSTIC.md) before comparing results.
 
 The Conda environment requests Python 3.10 and PyTorch 2.1; most pip requirements are lower bounds, so this is not an exact lockfile. A new dependency resolution may differ from the recorded diagnostic stack. Few-shot completion is not established by the zero-shot summary.
 
